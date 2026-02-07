@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional TikTok-style Feed</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="feed">
+<script>
+const posts = [];
+const imageLink = 'https://i.postimg.cc/ZYctNLTG/625031565-2330206677483943-7733189473594700973-n.jpg';
+const names = ['Alice','Bob','Charlie','David','Eve'];
+for(let i=0;i<5;i++){
+  const like = (Math.random()*1000).toFixed(1) + 'k';
+  const comment = (Math.random()*500).toFixed(1) + 'k';
+  const save = (Math.random()*300).toFixed(1) + 'k';
+  const name = names[i];
+  document.write(`
+    <div class="post" style="background-image: url('${imageLink}');">
+      <div class="overlay">
+        <div class="profile">
+          <img src='${imageLink}' alt='Profile'>
+          <span>${name}</span>
+          <button class='follow-btn'>Follow</button>
+        </div>
+      </div>
+      <div class="actions">
+        <button>Like<span class='number'>${like}</span></button>
+        <button>Comment<span class='number'>${comment}</span></button>
+        <button>Share<span class='number'>0</span></button>
+        <button>Save<span class='number'>${save}</span></button>
+      </div>
+      <div class="comment-box">
+        <img src='${imageLink}' alt='Profile'>
+        <input type='text' placeholder='Add a comment...'>
+      </div>
+    </div>
+  `);
+}
+</script>
+</div>
+</body>
+</html>
